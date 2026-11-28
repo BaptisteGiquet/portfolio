@@ -77,7 +77,6 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 16px;
   padding: 24px 0 12px;
 }
 

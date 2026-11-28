@@ -559,7 +559,12 @@ describe("App routing", () => {
     window.location.hash = "#/roles/unreal-engine-programmer";
     render(<App />);
 
-    expect(screen.getAllByRole("link", { name: /view project/i })).toHaveLength(10);
+    const projectLinks = screen.getAllByRole("link", { name: /view project/i });
+    expect(projectLinks).toHaveLength(10);
+    for (const link of projectLinks) {
+      expect(link.getAttribute("href")).toMatch(/^#\/roles\/unreal-engine-programmer\/projects\//);
+    }
+    expect(screen.queryByRole("link", { name: "General portfolio" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /source/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /build/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /course/i })).not.toBeInTheDocument();
@@ -602,7 +607,7 @@ describe("App routing", () => {
     ]);
   });
 
-  it("connects the French general and Unreal portfolios", async () => {
+  it("links to the French Unreal portfolio from the general portfolio only", async () => {
     window.location.hash = "#/?lang=fr";
     render(<App />);
 
@@ -611,7 +616,8 @@ describe("App routing", () => {
     window.location.hash = unrealLink.getAttribute("href")!;
 
     expect(await screen.findByRole("heading", { name: "Programmeur gameplay Unreal Engine" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Portfolio général" })).toHaveAttribute("href", "#/?lang=fr");
+    expect(screen.queryByRole("link", { name: "Portfolio général" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "EN" })).toHaveAttribute("href", "#/roles/unreal-engine-programmer");
     expect(screen.getByRole("link", { name: "Voir sur Steam" })).toBeInTheDocument();
   });
 

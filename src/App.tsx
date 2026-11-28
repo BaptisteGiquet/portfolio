@@ -131,11 +131,6 @@ function SiteHeader({ content }: { content: PortfolioContent }) {
 function HomeLanguageToggle({ content }: { content: PortfolioContent }) {
   return (
     <div className="home-language-toggle">
-      {content.roleVariant === "unreal-engine-programmer" ? (
-        <a className="text-link" href={roleHomePath(defaultRoleVariant, content.language)}>
-          {content.language === "fr" ? "Portfolio général" : "General portfolio"}
-        </a>
-      ) : null}
       <LanguageToggle content={content} />
     </div>
   );
