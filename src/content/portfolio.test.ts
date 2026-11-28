@@ -16,6 +16,7 @@ import {
   type ProjectSlug,
 } from "./portfolio";
 import { roleVariants } from "./types";
+import { freelanceProjectOrder } from "./freelance";
 
 type SourceManifest = {
   schemaVersion: number;
@@ -92,8 +93,13 @@ describe("project registry", () => {
       expect(project.technologies.length).toBeGreaterThan(0);
       expect(project.mediaSlots.length).toBeGreaterThan(0);
       expect(project.actions.length).toBeGreaterThan(0);
-      expect(project.page.overview).toBeTruthy();
-      expect(project.page.roleScope).toBeTruthy();
+      if (freelanceProjectOrder.some((newSlug) => newSlug === slug)) {
+        expect(project.page.overview).toBeUndefined();
+        expect(project.page.sections).toHaveLength(0);
+      } else {
+        expect(project.page.overview).toBeTruthy();
+        expect(project.page.roleScope).toBeTruthy();
+      }
       expect(Array.isArray(project.page.proof)).toBe(true);
       expect(Array.isArray(project.page.improvements)).toBe(true);
       expect(typeof project.includeInPreviousNext).toBe("boolean");
@@ -267,7 +273,7 @@ describe("project registry", () => {
     }
   });
 
-  it("keeps ready actions linkable and pending actions non-navigable across project and profile content", () => {
+  it("keeps ready actions linkable and pending actions non-navigable across project and profile content", async () => {
     const actionGroups: ProjectAction[][] = [
       siteProfile.actions,
       ...projects.map((project) => project.actions),
@@ -279,7 +285,7 @@ describe("project registry", () => {
         expect(action.label).toBeTruthy();
 
         if (action.status === "ready") {
-          expect(action.href).toMatch(/^(#\/|https:\/\/|cv\/)/);
+          expect(action.href).toMatch(/^(#\/|https:\/\/|cv\/|play\/)/);
         }
 
         if (action.status === "pending") {
@@ -288,7 +294,14 @@ describe("project registry", () => {
         }
 
         if (action.opensInNewTab) {
-          expect(action.href).toMatch(/^https:\/\//);
+          expect(action.href).toMatch(/^(https:\/\/|play\/)/);
+        }
+
+        if (action.href?.startsWith("play/")) {
+          const build = path.resolve("public", path.dirname(action.href));
+          await Promise.all(["index.html", "index.pck", "index.wasm"].map((file) =>
+            access(path.join(build, file)),
+          ));
         }
       }
     }

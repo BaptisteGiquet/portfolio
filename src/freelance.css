@@ -115,11 +115,9 @@
 
 .freelance-feature-image {
   display: block;
+  align-self: center;
   width: 100%;
-  height: 100%;
-  min-height: 300px;
-  object-fit: cover;
-  object-position: 48% 50%;
+  height: auto;
 }
 
 .freelance-feature-actions {
@@ -162,11 +160,6 @@
 }
 
 .freelance-section-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 12px 28px;
   margin-bottom: 20px;
 }
 
@@ -181,6 +174,15 @@
   margin: 0;
   color: var(--page-muted);
   font-size: 0.95rem;
+}
+
+.freelance-section-heading p {
+  margin-top: 12px;
+}
+
+.freelance-project-detail .media-grid > figure:only-child,
+.freelance-project-detail .media-grid > figure:has(video) {
+  grid-column: 1 / -1;
 }
 
 .freelance-grid {
@@ -307,9 +309,6 @@
 
   .freelance-feature-image {
     order: -1;
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 2.4 / 1;
   }
 }
 

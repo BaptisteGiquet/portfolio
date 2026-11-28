@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { prototypeSlugs, steamUrl } from "./content/freelance";
+import { prototypeSlugs, steamUrl, trapTestersContribution } from "./content/freelance";
 import type { PortfolioContent } from "./content/types";
 import { projectPath, roleHomePath } from "./router";
 import "./freelance.css";
@@ -9,37 +9,31 @@ const homeCopy = {
     role: "Freelance gameplay developer",
     write: "Get in touch",
     release: "Released on Steam · November 6, 2026",
-    releaseAlt: "Trap Testers characters dodging a lava trap",
+    releaseAlt: "Official Trap Testers Steam capsule",
     steam: "View on Steam",
-    caseStudy: "Case study & trailer",
-    featuredWork: "Gameplay code, game systems and online multiplayer. My teammate designed the levels and interfaces.",
+    caseStudy: "Details & trailer",
     prototypes: "Godot prototypes",
-    workflow: "I use AI to speed up implementation and iteration, then playtest and adjust the systems in Godot. Each prototype tests a different approach to combat or spellcasting.",
+    workflow: "I use AI tools to build quick prototypes and try out gameplay ideas or art directions.",
     unreal: "Unreal Engine work",
     unrealLabel: "Online co-op · Gameplay Ability System · C++",
-    unrealSummary: "An online co-op emergency room simulator with server-authoritative gameplay, patient AI and a CommonUI frontend.",
+    unrealSummary: "A co-op hospital emergency room simulator.",
     contact: "Let’s work together",
-    contactSummary: "I’m available for freelance gameplay work in Godot or Unreal Engine and open to studio roles.",
-    github: "Code on GitHub",
-    githubProfile: "GitHub profile",
+    contactSummary: "I’m available for game development projects in Godot or Unreal Engine and also open to studio roles.",
   },
   fr: {
     role: "Développeur gameplay freelance",
     write: "Me contacter",
     release: "Sorti sur Steam · 6 novembre 2026",
-    releaseAlt: "Les personnages de Trap Testers esquivent un piège de lave",
+    releaseAlt: "Capsule officielle de Trap Testers sur Steam",
     steam: "Voir sur Steam",
     caseStudy: "Détails et bande-annonce",
-    featuredWork: "J’ai développé le code, les systèmes de gameplay et le multijoueur en ligne. Mon coéquipier a conçu les niveaux et les interfaces.",
     prototypes: "Prototypes Godot",
-    workflow: "J’utilise l’IA pour accélérer l’implémentation et les itérations, puis je teste et ajuste les systèmes dans Godot. Chaque prototype explore une mécanique de combat ou de sorts différente.",
+    workflow: "J’utilise des outils d’IA pour me permettre de réaliser des prototypes rapides afin de tester des idées de mécanique ou de direction artistique.",
     unreal: "Projet Unreal Engine",
     unrealLabel: "Coop en ligne · Gameplay Ability System · C++",
-    unrealSummary: "Un simulateur d’urgences en coop, avec un gameplay piloté par le serveur, une IA pour les patients et une interface CommonUI.",
+    unrealSummary: "Un simulateur d’urgences hospitalières en coop",
     contact: "Travaillons ensemble",
-    contactSummary: "Je suis disponible pour des missions freelance en gameplay sur Godot ou Unreal Engine et ouvert aux postes en studio.",
-    github: "Code sur GitHub",
-    githubProfile: "Profil GitHub",
+    contactSummary: "Je suis disponible pour des missions de développement de jeux sur Godot ou Unreal Engine et je suis aussi ouvert aux postes en studio.",
   },
 };
 
@@ -84,7 +78,7 @@ export function FreelanceHome({ content }: { content: PortfolioContent }) {
           <p className="freelance-feature-release">{copy.release}</p>
           <h2 id="featured-title">{flagship.title}</h2>
           <p>{flagship.summary}</p>
-          <p className="freelance-role">{copy.featuredWork}</p>
+          <p className="freelance-role">{trapTestersContribution[language]}</p>
           <div className="freelance-feature-actions">
             <a className="freelance-button freelance-button-primary" href={steamUrl}>
               {copy.steam} <span aria-hidden="true">↗</span>
@@ -96,10 +90,10 @@ export function FreelanceHome({ content }: { content: PortfolioContent }) {
         </div>
         <img
           className="freelance-feature-image"
-          src="media/trap-testers/cover.webp"
+          src="media/trap-testers/steam-capsule.webp"
           alt={copy.releaseAlt}
-          width="1600"
-          height="517"
+          width="460"
+          height="215"
           fetchPriority="high"
         />
       </section>
@@ -113,6 +107,7 @@ export function FreelanceHome({ content }: { content: PortfolioContent }) {
           {prototypeSlugs.map((slug) => {
             const project = projectRegistry[slug];
             const path = projectPath(slug, language);
+            const play = project.actions.find((action) => action.id === "play");
             return (
               <article className="freelance-project" key={slug}>
                 <a className="freelance-project-image" aria-label={project.title} href={path}>
@@ -121,13 +116,17 @@ export function FreelanceHome({ content }: { content: PortfolioContent }) {
                 <div className="freelance-project-copy">
                   <h3><a href={path}>{project.title}</a></h3>
                   <p>{project.summary}</p>
-                  <a
-                    className="freelance-link"
-                    href={project.actions[0].href}
-                    aria-label={copy.github + " · " + project.title}
-                  >
-                    {copy.github} <span aria-hidden="true">↗</span>
-                  </a>
+                  {play?.href && (
+                    <a
+                      className="freelance-link"
+                      href={play.href}
+                      aria-label={play.label + " · " + project.title}
+                      rel="noopener"
+                      target="_blank"
+                    >
+                      {play.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
                 </div>
               </article>
             );
@@ -166,9 +165,6 @@ export function FreelanceHome({ content }: { content: PortfolioContent }) {
         <div className="freelance-footer-links">
           <a className="freelance-link" href={"mailto:" + siteProfile.contact.email}>
             {siteProfile.contact.email}
-          </a>
-          <a className="freelance-link" href="https://github.com/BaptisteGiquet">
-            {copy.githubProfile} <span aria-hidden="true">↗</span>
           </a>
         </div>
       </footer>

@@ -18,7 +18,7 @@ import {
   type ProjectAction,
   type RichTextContent,
 } from "./content/portfolio";
-import { freelanceProjectOrder } from "./content/freelance";
+import { freelanceProjectOrder, trapTestersContribution } from "./content/freelance";
 import { defaultRoleVariant } from "./content/types";
 import { FreelanceHeader, FreelanceHome } from "./FreelanceHome";
 import {
@@ -458,22 +458,26 @@ function ProjectDetailPage({
     );
   }
 
+  const isGodotShowcase = freelanceProjectOrder.some((slug) => slug === project.slug);
+
   return (
-    <article className="detail-page">
+    <article className={isGodotShowcase ? "detail-page freelance-project-detail" : "detail-page"}>
       <ProjectHeader content={content} project={project} />
 
       <ProjectMedia content={content} project={project} />
 
-      <section className="content-section">
-        <h2>{content.ui.overview}</h2>
-        <p>
-          <RichText
-            content={project.page.overview}
-            contentContext={content}
-            project={project}
-          />
-        </p>
-      </section>
+      {project.page.overview ? (
+        <section className="content-section">
+          <h2>{content.ui.overview}</h2>
+          <p>
+            <RichText
+              content={project.page.overview}
+              contentContext={content}
+              project={project}
+            />
+          </p>
+        </section>
+      ) : null}
 
       {project.page.sections.map((section) => (
         <ProjectContentSection
@@ -521,11 +525,10 @@ function ProjectHeader({
       </a>
       <h1 tabIndex={-1}>{project.title}</h1>
       <p>{project.summary}</p>
-      <ActionList
-        actions={project.actions}
-        content={content}
-        label={content.ui.projectActions}
-      />
+      {project.slug === "trap-testers" ? <p>{trapTestersContribution[content.language]}</p> : null}
+      {project.actions.length > 0 ? (
+        <ActionList actions={project.actions} content={content} label={content.ui.projectActions} />
+      ) : null}
     </header>
   );
 }

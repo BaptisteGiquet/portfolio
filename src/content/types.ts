@@ -81,8 +81,8 @@ export type ContentSection = {
 
 export type ProjectPageContent = {
   template: "original" | "learning";
-  overview: RichTextContent;
-  roleScope: RichTextContent;
+  overview?: RichTextContent;
+  roleScope?: RichTextContent;
   sections: ContentSection[];
   proof: RichTextContent[];
   improvements: RichTextContent[];

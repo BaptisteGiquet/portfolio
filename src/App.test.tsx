@@ -492,9 +492,12 @@ describe("App routing", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Trap Testers" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Prototypes Godot" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "IsaacXMagicka" })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /^Jouer dans le navigateur/ })).toHaveLength(4);
+    expect(screen.queryByRole("link", { name: /github/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Projets de cours terminés" })).not.toBeInTheDocument();
     expect(
-      screen.getByText(/simulateur d’urgences en coop/i),
+      screen.getByText("Un simulateur d’urgences hospitalières en coop"),
     ).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /télécharger le cv/i })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Détails et bande-annonce" })).toHaveAttribute(
