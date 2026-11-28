@@ -391,7 +391,8 @@ describe("App routing", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders homepage groups from the registry", () => {
+  it("renders the Unreal role homepage groups from the registry", () => {
+    window.location.hash = "#/roles/unreal-engine-programmer";
     const { container } = render(<App />);
 
     const homeLanguageToggle = container.querySelector<HTMLElement>(
@@ -482,22 +483,23 @@ describe("App routing", () => {
 
     expect(document.documentElement.lang).toBe("fr");
     expect(document.title).toBe(
-      "Baptiste Giquet - Junior Unreal Engine Programmer",
+      "Baptiste Giquet - Développeur gameplay freelance — Godot & Unreal Engine",
     );
     expect(
       screen.getByRole("heading", {
-        name: "Junior Unreal Engine Programmer",
+        name: /Développeur gameplay freelance/,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Projets personnels" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Projets de cours terminés" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "Voir le projet" })).toHaveLength(9);
+    expect(screen.getByRole("heading", { name: "Trap Testers" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Prototypes Godot" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Projets de cours terminés" })).not.toBeInTheDocument();
     expect(
-      screen.getByText(/Simulateur d'urgences en coopération en ligne/i),
+      screen.getByText(/simulateur d’urgences en coop/i),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /télécharger le cv/i })).toHaveAttribute(
+    expect(screen.queryByRole("link", { name: /télécharger le cv/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Détails et bande-annonce" })).toHaveAttribute(
       "href",
-      "cv/baptiste-giquet-cv-unreal-programmer.pdf",
+      "#/projects/trap-testers?lang=fr",
     );
     expect(
       within(screen.getByLabelText("Langue du portfolio")).getByRole("button", {
@@ -541,11 +543,12 @@ describe("App routing", () => {
   it("does not load the source highlighter on the main portfolio route", () => {
     render(<App />);
 
-    expect(screen.getByRole("heading", { name: /personal projects/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Trap Testers" })).toBeInTheDocument();
     expect(shikiMock.createBundledHighlighter).not.toHaveBeenCalled();
   });
 
-  it("keeps homepage project actions scoped to view-project links", () => {
+  it("keeps the Unreal role homepage actions scoped to its existing links", () => {
+    window.location.hash = "#/roles/unreal-engine-programmer";
     render(<App />);
 
     expect(screen.getAllByRole("link", { name: /view project/i })).toHaveLength(9);
@@ -564,7 +567,8 @@ describe("App routing", () => {
     );
   });
 
-  it("orders original and learning projects for recruiter scanning", () => {
+  it("orders original and learning projects on the Unreal role homepage", () => {
+    window.location.hash = "#/roles/unreal-engine-programmer";
     render(<App />);
 
     const hospital = screen.getByRole("heading", {
@@ -619,7 +623,7 @@ describe("App routing", () => {
     expect(header).toBeInTheDocument();
     expect(within(header as HTMLElement).getByText("Baptiste Giquet")).toBeInTheDocument();
     expect(
-      within(header as HTMLElement).getByText("Junior Unreal Engine Programmer"),
+      within(header as HTMLElement).getByText("Freelance Gameplay Developer — Godot & Unreal Engine"),
     ).toBeInTheDocument();
     expect(header?.querySelector(".site-nav")).not.toBeInTheDocument();
     expect(screen.queryByText("Original systems work")).not.toBeInTheDocument();
@@ -2109,7 +2113,7 @@ describe("App routing", () => {
 
     expect(window.location.hash).toBe("#/");
     expect(container.querySelector(".site-header")).not.toBeInTheDocument();
-    expect(container.querySelector(".home-language-toggle")).toBeInTheDocument();
+    expect(screen.getByLabelText("Portfolio language")).toBeInTheDocument();
     expect(container.querySelector(".site-footer")).not.toBeInTheDocument();
   });
 

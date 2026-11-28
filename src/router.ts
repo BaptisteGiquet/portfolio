@@ -6,6 +6,7 @@ import {
 import {
   defaultLanguage,
   defaultRoleVariant,
+  roleVariants,
   type Language,
   type RoleVariant,
 } from "./content/types";
@@ -50,11 +51,7 @@ function isSupportedLanguage(value: string | null): value is Language {
 }
 
 function isSupportedRoleVariant(value: string): value is RoleVariant {
-  return (
-    value === "unreal-engine-programmer" ||
-    value === "qa-tester" ||
-    value === "ai-game-designer"
-  );
+  return roleVariants.some((variant) => variant === value);
 }
 
 function parseLanguage(query = ""): Language {

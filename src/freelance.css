@@ -1,0 +1,349 @@
+.app-shell.freelance-shell {
+  --page-ink: #f5f2ec;
+  --page-muted: #bdb9b3;
+  --page-accent: #ffca83;
+  --page-line: #3b3631;
+  --page-panel: #201d1c;
+  --page-radius: 14px;
+  width: min(1160px, calc(100% - 72px));
+  color: var(--page-ink);
+}
+
+.freelance-header {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--page-line);
+}
+
+.freelance-name {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.freelance-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.freelance-header-contact {
+  color: var(--page-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.freelance-intro {
+  padding: clamp(48px, 6vw, 82px) 0 clamp(28px, 5vw, 55px);
+}
+
+.freelance-intro h1,
+.freelance-feature h2,
+.freelance-section-heading h2,
+.freelance-project h3,
+.freelance-unreal h3,
+.freelance-footer h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+
+.freelance-intro h1 {
+  max-width: none;
+  font-size: clamp(2.65rem, 6vw, 5rem);
+  letter-spacing: -0.06em;
+}
+
+.freelance-intro h1 span {
+  display: block;
+  margin-top: 0.15em;
+  color: var(--page-accent);
+  font-size: 0.72em;
+  letter-spacing: -0.045em;
+}
+
+.freelance-intro p {
+  max-width: 51ch;
+  margin: 20px 0 0;
+  color: var(--page-muted);
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+}
+
+.freelance-feature {
+  display: grid;
+  min-height: 390px;
+  grid-template-columns: minmax(360px, 0.85fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  border: 1px solid #594737;
+  border-radius: var(--page-radius);
+  background: #211a17;
+}
+
+.freelance-feature-copy {
+  align-self: center;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.freelance-feature h2 {
+  font-size: clamp(2.7rem, 5.25vw, 4.5rem);
+}
+
+.freelance-feature p {
+  margin: 14px 0 0;
+  color: var(--page-muted);
+  font-size: 0.98rem;
+}
+
+.freelance-feature p.freelance-feature-release {
+  margin: 0 0 11px;
+  color: var(--page-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+
+.freelance-feature p.freelance-role {
+  color: var(--page-ink);
+}
+
+.freelance-feature-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+  object-position: 48% 50%;
+}
+
+.freelance-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 23px;
+}
+
+.freelance-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 0.45em;
+  justify-content: center;
+  padding: 8px 13px;
+  border: 1px solid #7b6b5b;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.freelance-button-primary {
+  border-color: var(--page-accent);
+  background: var(--page-accent);
+  color: #25180c;
+}
+
+.freelance-button:hover {
+  border-color: var(--page-accent);
+}
+
+.freelance-button-primary:hover {
+  background: #ffe1b8;
+}
+
+.freelance-section {
+  margin-top: clamp(54px, 7vw, 86px);
+}
+
+.freelance-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 28px;
+  margin-bottom: 20px;
+}
+
+.freelance-section-heading h2,
+.freelance-footer h2 {
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
+}
+
+.freelance-section-heading p,
+.freelance-footer p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--page-muted);
+  font-size: 0.95rem;
+}
+
+.freelance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.freelance-project,
+.freelance-unreal {
+  overflow: hidden;
+  border: 1px solid var(--page-line);
+  border-radius: var(--page-radius);
+  background: var(--page-panel);
+}
+
+.freelance-project {
+  display: flex;
+  flex-direction: column;
+}
+
+.freelance-project-image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #14131a;
+}
+
+.freelance-project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.freelance-project-image:hover img {
+  transform: scale(1.025);
+}
+
+.freelance-project-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: start;
+  padding: 21px 24px 22px;
+}
+
+.freelance-project h3,
+.freelance-unreal h3 {
+  font-size: 1.55rem;
+}
+
+.freelance-project h3 a {
+  text-decoration: none;
+}
+
+.freelance-project-copy p,
+.freelance-unreal-copy p {
+  margin: 8px 0 16px;
+  color: var(--page-muted);
+  font-size: 0.95rem;
+}
+
+.freelance-link {
+  margin-top: auto;
+  color: var(--page-accent);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.freelance-unreal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+
+.freelance-unreal-copy {
+  align-self: center;
+  padding: 24px 30px;
+}
+
+.freelance-unreal-copy p.freelance-unreal-label {
+  margin: 0 0 8px;
+  color: var(--page-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.freelance-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: clamp(56px, 7vw, 88px);
+  padding: 33px 0 48px;
+  border-top: 1px solid var(--page-line);
+}
+
+.freelance-footer p {
+  margin-top: 10px;
+}
+
+.freelance-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.freelance-shell a:focus-visible {
+  outline-color: var(--page-accent);
+}
+
+@media (max-width: 820px) {
+  .app-shell.freelance-shell {
+    width: calc(100% - 36px);
+  }
+
+  .freelance-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .freelance-feature-image {
+    order: -1;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 2.4 / 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .freelance-grid,
+  .freelance-unreal {
+    grid-template-columns: 1fr;
+  }
+
+  .freelance-header {
+    flex-wrap: wrap;
+    min-height: 65px;
+    padding: 9px 0;
+  }
+
+  .freelance-header-actions {
+    gap: 12px;
+  }
+
+  .freelance-header-contact {
+    font-size: 0.8rem;
+  }
+
+  .freelance-intro h1 {
+    font-size: clamp(2.4rem, 9.5vw, 3.6rem);
+  }
+
+  .freelance-unreal-copy {
+    padding: 21px 24px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .freelance-project-image img {
+    transition: none;
+  }
+}

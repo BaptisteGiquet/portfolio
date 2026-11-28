@@ -1,6 +1,7 @@
 import { agassMediaSlots, agassPage } from "./agass";
 import { hospitalFlowMediaSlots, hospitalFlowPage } from "./hospitalFlow";
 import { tlmMediaSlots, tlmPage } from "./tlm";
+import { freelanceProjectOrder, freelanceProjects, type FreelanceProjectSlug } from "./freelance";
 import {
   defaultRoleVariant,
   defaultLanguage,
@@ -20,7 +21,7 @@ import {
   type SiteProfile,
 } from "./types";
 
-export const projectOrder = [
+const legacyProjectOrder = [
   "hospital-flow",
   "agass",
   "tlm",
@@ -34,12 +35,18 @@ export const projectOrder = [
   "blueprint-prototypes",
 ] as const;
 
+export const projectOrder = [...freelanceProjectOrder, ...legacyProjectOrder] as const;
+
 type RoleVariantProfile = {
   role: string;
-  cvHref: `cv/${string}.pdf`;
+  cvHref?: `cv/${string}.pdf`;
 };
 
-const roleVariantProfiles = {
+const roleVariantProfiles: Record<RoleVariant, Record<Language, RoleVariantProfile>> = {
+  "freelance-gameplay": {
+    en: { role: "Freelance Gameplay Developer — Godot & Unreal Engine" },
+    fr: { role: "Développeur gameplay freelance — Godot & Unreal Engine" },
+  },
   "unreal-engine-programmer": {
     en: {
       role: "Junior Unreal Engine Programmer",
@@ -70,21 +77,19 @@ const roleVariantProfiles = {
       cvHref: "cv/baptiste-giquet-cv-ai-game-designer.pdf",
     },
   },
-} satisfies Record<RoleVariant, Record<Language, RoleVariantProfile>>;
+};
 
 const cvActionLabel = {
   en: "Download CV",
   fr: "Télécharger le CV",
 } satisfies Record<Language, string>;
 
-const cvDownloadFilename = (href: RoleVariantProfile["cvHref"]) =>
-  href.split("/").at(-1) ?? "cv.pdf";
-
 const cvAction = (
   roleVariant: RoleVariant,
   language: Language,
-): ProjectAction => {
+): ProjectAction | undefined => {
   const href = roleVariantProfiles[roleVariant][language].cvHref;
+  if (!href) return undefined;
 
   return {
     id: "cv",
@@ -92,7 +97,7 @@ const cvAction = (
     kind: "download",
     status: "ready",
     href,
-    download: cvDownloadFilename(href),
+    download: href.split("/").at(-1),
   };
 };
 
@@ -102,15 +107,8 @@ const applyProfileCvAction = (
   language: Language,
 ) => {
   const action = cvAction(roleVariant, language);
-  const cvActionIndex = actions.findIndex((profileAction) => profileAction.id === "cv");
-
-  if (cvActionIndex === -1) {
-    return [action, ...actions];
-  }
-
-  return actions.map((profileAction, index) =>
-    index === cvActionIndex ? action : profileAction,
-  );
+  const otherActions = actions.filter((profileAction) => profileAction.id !== "cv");
+  return action ? [action, ...otherActions] : otherActions;
 };
 
 export type {
@@ -130,14 +128,14 @@ export const siteProfile = {
   name: "Baptiste Giquet",
   role: roleVariantProfiles[defaultRoleVariant].en.role,
   location: "Caen, France",
-  availability: "Immediately, France-Based or remote",
+  availability: "Available for freelance projects and studio roles",
   contact: {
     email: "baptiste-giquet@hotmail.fr",
     phone: "06.85.80.43.44",
   },
   positioning:
-    "Networked gameplay systems, GAS interactions, controller-friendly UI, and debugging tools for Unreal Engine projects.",
-  actions: [cvAction(defaultRoleVariant, "en")] satisfies ProjectAction[],
+    "I build gameplay, online multiplayer and playable prototypes in Godot and Unreal Engine.",
+  actions: applyProfileCvAction([], defaultRoleVariant, "en"),
 };
 
 const sourceMetadata = (slug: ProjectSlug): RuntimeSourceMetadata => ({
@@ -225,6 +223,7 @@ const mobaGasSource = sourceMetadata("moba-gas");
 const slashCppSource = sourceMetadata("slash-cpp");
 
 export const projectRegistry: Record<ProjectSlug, PortfolioProject> = {
+  ...freelanceProjects("en"),
   "hospital-flow": {
     slug: "hospital-flow",
     visibility: "public",
@@ -899,9 +898,9 @@ const frenchUi: PortfolioUiLabels = {
 const frenchSiteProfile: SiteProfile = {
   ...siteProfile,
   role: roleVariantProfiles[defaultRoleVariant].fr.role,
-  availability: "Immédiatement",
+  availability: "Disponible pour des missions freelance et des postes en studio",
   positioning:
-    "Systèmes de gameplay réseau, interactions GAS, UI adaptée à la manette et outils de débogage pour projets Unreal Engine.",
+    "Je développe des systèmes de gameplay, du multijoueur en ligne et des prototypes jouables sur Godot et Unreal Engine.",
   actions: applyProfileCvAction(siteProfile.actions, defaultRoleVariant, "fr"),
 };
 
@@ -955,7 +954,7 @@ type ProjectFrenchText = {
   scopeNotes?: RichTextContent[];
 };
 
-const frenchProjectText: Record<ProjectSlug, ProjectFrenchText> = {
+const frenchProjectText: Record<Exclude<ProjectSlug, FreelanceProjectSlug>, ProjectFrenchText> = {
   "hospital-flow": {
     summary:
       "Simulateur d'urgences en coopération en ligne, avec modèle hôte/client autoritaire, usage intensif du Gameplay Ability System et CommonUI pour tout le frontend.",
@@ -1682,8 +1681,9 @@ function localizeProjectPage(
   };
 }
 
-const frenchProjectRegistry = Object.fromEntries(
-  projectOrder.map((slug) => {
+const frenchProjectRegistry: Record<ProjectSlug, PortfolioProject> = {
+  ...freelanceProjects("fr"),
+  ...Object.fromEntries(legacyProjectOrder.map((slug) => {
     const project = projectRegistry[slug];
     const text = frenchProjectText[slug];
 
@@ -1700,8 +1700,8 @@ const frenchProjectRegistry = Object.fromEntries(
         page: localizeProjectPage(project.page, text),
       },
     ];
-  }),
-) as Record<ProjectSlug, PortfolioProject>;
+  })) as Record<(typeof legacyProjectOrder)[number], PortfolioProject>,
+};
 
 function createPortfolioContent(
   language: Language,

@@ -5,6 +5,7 @@ export type Language = (typeof languages)[number];
 export const defaultLanguage: Language = "en";
 
 export const roleVariants = [
+  "freelance-gameplay",
   "unreal-engine-programmer",
   "qa-tester",
   "ai-game-designer",
@@ -12,9 +13,14 @@ export const roleVariants = [
 
 export type RoleVariant = (typeof roleVariants)[number];
 
-export const defaultRoleVariant: RoleVariant = "unreal-engine-programmer";
+export const defaultRoleVariant: RoleVariant = "freelance-gameplay";
 
 export type ProjectSlug =
+  | "trap-testers"
+  | "les-tunnels-anciens"
+  | "slot-crawler"
+  | "the-last-mage-2"
+  | "the-last-mage-3"
   | "hospital-flow"
   | "agass"
   | "tlm"

@@ -146,7 +146,7 @@ describe("project registry", () => {
   it("provides required French strings without translating stable technical identifiers", () => {
     const french = getPortfolioContent("fr");
 
-    expect(french.siteProfile.role).toBe("Junior Unreal Engine Programmer");
+    expect(french.siteProfile.role).toBe("Développeur gameplay freelance — Godot & Unreal Engine");
     expect(french.ui.viewProject).toBe("Voir le projet");
     expect(french.ui.closeSource).toBe("Fermer la source");
     expect(french.projectRegistry["hospital-flow"].summary).toMatch(
@@ -178,9 +178,9 @@ describe("project registry", () => {
     const qaContent = getPortfolioContent("en", "qa-tester");
     const frenchContent = getPortfolioContent("fr");
 
-    expect(defaultContent.siteProfile.role).toBe("Junior Unreal Engine Programmer");
+    expect(defaultContent.siteProfile.role).toBe("Freelance Gameplay Developer — Godot & Unreal Engine");
     expect(qaContent.siteProfile.role).toBe("Junior QA Tester");
-    expect(frenchContent.siteProfile.availability).toBe("Immédiatement");
+    expect(frenchContent.siteProfile.availability).toBe("Disponible pour des missions freelance et des postes en studio");
     for (const roleVariant of roleVariants) {
       expect(getPortfolioContent("fr", roleVariant).siteProfile.availability).toBe(
         frenchContent.siteProfile.availability,
@@ -194,12 +194,12 @@ describe("project registry", () => {
     );
   });
 
-  it("maps every role variant to a downloadable CV asset", async () => {
+  it("keeps the existing CV downloads off the freelance profile", async () => {
     const expectedCvByRole = {
       "unreal-engine-programmer": "cv/baptiste-giquet-cv-unreal-programmer.pdf",
       "qa-tester": "cv/baptiste-giquet-cv-qa-tester.pdf",
       "ai-game-designer": "cv/baptiste-giquet-cv-ai-game-designer.pdf",
-    } satisfies Record<(typeof roleVariants)[number], string>;
+    } satisfies Record<Exclude<(typeof roleVariants)[number], "freelance-gameplay">, string>;
 
     for (const roleVariant of roleVariants) {
       const englishCv = getPortfolioContent("en", roleVariant).siteProfile.actions.find(
@@ -208,6 +208,12 @@ describe("project registry", () => {
       const frenchCv = getPortfolioContent("fr", roleVariant).siteProfile.actions.find(
         (action) => action.id === "cv",
       );
+
+      if (roleVariant === "freelance-gameplay") {
+        expect(englishCv).toBeUndefined();
+        expect(frenchCv).toBeUndefined();
+        continue;
+      }
 
       expect(englishCv).toMatchObject({
         download: path.basename(expectedCvByRole[roleVariant]),
@@ -403,6 +409,11 @@ describe("project registry", () => {
 
   it("derives public homepage groups from the canonical order", () => {
     expect(featuredOriginalProjects.map((project) => project.slug)).toEqual([
+      "trap-testers",
+      "les-tunnels-anciens",
+      "slot-crawler",
+      "the-last-mage-2",
+      "the-last-mage-3",
       "hospital-flow",
     ]);
     expect(learningProjects.map((project) => project.slug)).toEqual([
@@ -456,7 +467,8 @@ describe("project registry", () => {
   });
 
   it("derives previous and next projects from public navigable projects", () => {
-    expect(getAdjacentProjects("hospital-flow").previous).toBeUndefined();
+    expect(getAdjacentProjects("trap-testers").previous).toBeUndefined();
+    expect(getAdjacentProjects("hospital-flow").previous?.slug).toBe("the-last-mage-3");
     expect(getAdjacentProjects("hospital-flow").next?.slug).toBe("moba-gas");
     expect(getAdjacentProjects("agass").previous).toBeUndefined();
     expect(getAdjacentProjects("agass").next).toBeUndefined();
@@ -510,10 +522,7 @@ describe("project registry", () => {
   });
 
   it("keeps every learning project complete and attributed", () => {
-    const verifiedCourseTitles: Record<ProjectSlug, string | undefined> = {
-      "hospital-flow": undefined,
-      agass: undefined,
-      tlm: undefined,
+    const verifiedCourseTitles: Partial<Record<ProjectSlug, string>> = {
       "moba-gas": "Multiplayer in Unreal with GAS and AWS Dedicated Servers",
       "commonui-frontend": "Unreal Engine 5 C++: Advanced Frontend UI Programming",
       "unreal-2d": "The Ultimate 2D Top Down Unreal Engine Course",

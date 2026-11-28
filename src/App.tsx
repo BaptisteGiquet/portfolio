@@ -18,6 +18,9 @@ import {
   type ProjectAction,
   type RichTextContent,
 } from "./content/portfolio";
+import { freelanceProjectOrder } from "./content/freelance";
+import { defaultRoleVariant } from "./content/types";
+import { FreelanceHeader, FreelanceHome } from "./FreelanceHome";
 import {
   parseHashRoute,
   projectPath,
@@ -349,7 +352,9 @@ function HomePage({ content }: { content: PortfolioContent }) {
           <h1>{content.ui.personalProjects}</h1>
         </div>
         <div className="project-list">
-          {content.featuredOriginalProjects.map((project) => (
+          {content.featuredOriginalProjects.filter((project) =>
+            !freelanceProjectOrder.some((slug) => slug === project.slug),
+          ).map((project) => (
             <ProjectSummary content={content} key={project.slug} project={project} />
           ))}
         </div>
@@ -1649,16 +1654,20 @@ function App() {
 
   useRouteEffects(route, content);
   useSourceModalFocusRestore(route);
+  const isFreelanceHome = route.name === "home" && route.roleVariant === defaultRoleVariant;
 
   return (
-    <div className="app-shell">
-      {route.name === "home" ? (
+    <div className={isFreelanceHome ? "app-shell freelance-shell" : "app-shell"}>
+      {isFreelanceHome ? (
+        <FreelanceHeader content={content} languageToggle={<LanguageToggle content={content} />} />
+      ) : route.name === "home" ? (
         <HomeLanguageToggle content={content} />
       ) : (
         <SiteHeader content={content} />
       )}
       <main>
-        {route.name === "home" ? <HomePage content={content} /> : null}
+        {isFreelanceHome ? <FreelanceHome content={content} /> : null}
+        {route.name === "home" && !isFreelanceHome ? <HomePage content={content} /> : null}
         {route.name === "project" ? (
           <ProjectDetailPage content={content} project={route.project} />
         ) : null}
