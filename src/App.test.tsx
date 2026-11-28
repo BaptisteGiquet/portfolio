@@ -1324,7 +1324,7 @@ describe("App routing", () => {
     expect(screen.getByRole("complementary", { name: "Fichiers source" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Lecteur de code" })).toBeInTheDocument();
     expect(screen.getByText("Code du projet - 123 lignes")).toBeInTheDocument();
-    expect(await screen.findByText("class AAGASSPlayerController;")).toBeInTheDocument();
+    expect(await findSourceLineTextElement("class AAGASSPlayerController;")).toBeInTheDocument();
     expect(container.querySelector('[data-line-number="3"]')).toHaveClass("selected");
 
     const toggleHrefs = Array.from(
