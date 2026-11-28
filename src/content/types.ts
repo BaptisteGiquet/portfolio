@@ -38,7 +38,7 @@ export type ProjectCategory = "original" | "learning";
 export type MediaSlot = {
   id: string;
   type: "image" | "video";
-  aspectRatio: "16 / 9" | "4 / 3";
+  aspectRatio: `${number} / ${number}`;
   status: "placeholder" | "ready";
   caption: string;
   source?: string;

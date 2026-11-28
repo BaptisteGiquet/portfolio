@@ -49,11 +49,11 @@ const roleVariantProfiles: Record<RoleVariant, Record<Language, RoleVariantProfi
   },
   "unreal-engine-programmer": {
     en: {
-      role: "Junior Unreal Engine Programmer",
+      role: "Unreal Engine Gameplay Programmer",
       cvHref: "cv/baptiste-giquet-cv-unreal-programmer.pdf",
     },
     fr: {
-      role: "Junior Unreal Engine Programmer",
+      role: "Programmeur gameplay Unreal Engine",
       cvHref: "cv/baptiste-giquet-cv-unreal-programmer.pdf",
     },
   },

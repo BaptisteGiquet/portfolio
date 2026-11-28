@@ -131,6 +131,11 @@ function SiteHeader({ content }: { content: PortfolioContent }) {
 function HomeLanguageToggle({ content }: { content: PortfolioContent }) {
   return (
     <div className="home-language-toggle">
+      {content.roleVariant === "unreal-engine-programmer" ? (
+        <a className="text-link" href={roleHomePath(defaultRoleVariant, content.language)}>
+          {content.language === "fr" ? "Portfolio général" : "General portfolio"}
+        </a>
+      ) : null}
       <LanguageToggle content={content} />
     </div>
   );
@@ -269,16 +274,22 @@ function MediaSlotFigure({
 function ProjectSummary({
   content,
   project,
+  media = project.mediaSlots[0],
+  summary = project.summary,
+  additionalAction,
 }: {
   content: PortfolioContent;
   project: PortfolioProject;
+  media?: MediaSlot;
+  summary?: string;
+  additionalAction?: ProjectAction;
 }) {
   return (
     <article className="project-row">
-      <MediaSlotFigure content={content} slot={project.mediaSlots[0]} />
+      <MediaSlotFigure content={content} slot={media} />
       <div className="project-row-copy">
         <h3>{project.title}</h3>
-        <p>{project.summary}</p>
+        <p>{summary}</p>
         <ul
           className="technology-list"
           aria-label={content.ui.technologies(project.title)}
@@ -287,12 +298,17 @@ function ProjectSummary({
             <li key={technology}>{technology}</li>
           ))}
         </ul>
-        <a
-          className="project-action"
-          href={projectPath(project.slug, content.language, content.roleVariant)}
-        >
-          {content.ui.viewProject}
-        </a>
+        <div className="project-row-actions">
+          <a
+            className="project-action"
+            href={projectPath(project.slug, content.language, content.roleVariant)}
+          >
+            {content.ui.viewProject}
+          </a>
+          {additionalAction ? (
+            <ActionControl action={additionalAction} className="project-action" />
+          ) : null}
+        </div>
       </div>
     </article>
   );
@@ -313,10 +329,45 @@ function ProfileActions({ content }: { content: PortfolioContent }) {
   );
 }
 
+const unrealHomeCopy = {
+  en: {
+    featured: "Featured Unreal project",
+    hospitalSummary: "A solo UE5 project built around online co-op. I wrote the gameplay systems in C++ with Blueprint integration. The server validates interactions and keeps patient queues, treatments, and shift rules in sync. I also built the Steam session flow and used GAS for player, patient, and equipment interactions.",
+    coursework: "Unreal Engine coursework",
+    courseworkIntro: "Hands-on projects from courses I completed, including a networked MOBA prototype, C++ replication, and 2D gameplay with Paper2D and PaperZD.",
+    shipped: "Released game",
+    capsule: "Official Trap Testers Steam capsule",
+    release: "Released on Steam and built with Godot.",
+  },
+  fr: {
+    featured: "Projet Unreal à la une",
+    hospitalSummary: "Un projet UE5 solo conçu pour la coop en ligne. J’ai développé les systèmes de gameplay en C++ avec une intégration Blueprint. Le serveur valide les interactions et synchronise les files d’attente, les soins et les règles de chaque garde. J’ai aussi développé les sessions Steam et utilisé GAS pour les interactions des joueurs, des patients et des équipements.",
+    coursework: "Projets de formation Unreal Engine",
+    courseworkIntro: "Les projets réalisés pendant mes cours, dont un prototype de MOBA multijoueur, des exercices de réplication en C++ et du gameplay 2D avec Paper2D et PaperZD.",
+    shipped: "Jeu commercialisé",
+    capsule: "Capsule officielle de Trap Testers sur Steam",
+    release: "Développé avec Godot et sorti sur Steam.",
+  },
+};
+
+const unrealPriorityCourses = ["moba-gas", "multiplayer-crash-course", "unreal-2d"] as const;
+
 function HomePage({ content }: { content: PortfolioContent }) {
+  const isUnreal = content.roleVariant === "unreal-engine-programmer";
+  const copy = unrealHomeCopy[content.language];
+  const hospital = content.projectRegistry["hospital-flow"];
+  const trapTesters = content.projectRegistry["trap-testers"];
+  const priorityCourses = isUnreal
+    ? unrealPriorityCourses.map((slug) => content.projectRegistry[slug])
+    : [];
+  const learningProjects = [
+    ...priorityCourses,
+    ...content.learningProjects.filter((project) => !priorityCourses.includes(project)),
+  ];
+
   return (
     <>
-      <section className="hero-section">
+      <section className={isUnreal ? "hero-section unreal-profile" : "hero-section"}>
         <div>
           <h1>{content.siteProfile.role}</h1>
           <div className="hero-profile-row">
@@ -347,30 +398,64 @@ function HomePage({ content }: { content: PortfolioContent }) {
         </dl>
       </section>
 
-      <section className="project-section" id="featured-work">
+      <section
+        className={isUnreal ? "project-section unreal-featured-project" : "project-section"}
+        id="featured-work"
+      >
         <div className="section-heading">
-          <h1>{content.ui.personalProjects}</h1>
+          {isUnreal ? <h2>{copy.featured}</h2> : <h1>{content.ui.personalProjects}</h1>}
         </div>
         <div className="project-list">
-          {content.featuredOriginalProjects.filter((project) =>
-            !freelanceProjectOrder.some((slug) => slug === project.slug),
-          ).map((project) => (
-            <ProjectSummary content={content} key={project.slug} project={project} />
-          ))}
+          {isUnreal ? (
+            <ProjectSummary
+              content={content}
+              media={{ ...hospital.mediaSlots[0], poster: "media/hospital-flow/portfolio-cover.webp" }}
+              project={hospital}
+              summary={copy.hospitalSummary}
+            />
+          ) : (
+            content.featuredOriginalProjects.filter((project) =>
+              !freelanceProjectOrder.some((slug) => slug === project.slug),
+            ).map((project) => (
+              <ProjectSummary content={content} key={project.slug} project={project} />
+            ))
+          )}
         </div>
       </section>
 
       <section className="project-section" id="learning-projects">
         <div className="section-heading">
-          <h1>{content.ui.learningProjects}</h1>
-          <p>{content.ui.learningProjectsIntro}</p>
+          {isUnreal ? <h2>{copy.coursework}</h2> : <h1>{content.ui.learningProjects}</h1>}
+          <p>{isUnreal ? copy.courseworkIntro : content.ui.learningProjectsIntro}</p>
         </div>
         <div className="project-list">
-          {content.learningProjects.map((project) => (
+          {learningProjects.map((project) => (
             <ProjectSummary content={content} key={project.slug} project={project} />
           ))}
         </div>
       </section>
+
+      {isUnreal ? (
+        <section className="project-section unreal-release" aria-labelledby="unreal-release-title">
+          <div className="section-heading">
+            <h2 id="unreal-release-title">{copy.shipped}</h2>
+          </div>
+          <ProjectSummary
+            additionalAction={trapTesters.actions.find((action) => action.id === "steam")}
+            content={content}
+            media={{
+              id: "steam-capsule",
+              type: "image",
+              status: "ready",
+              aspectRatio: "460 / 215",
+              caption: copy.capsule,
+              source: "media/trap-testers/steam-capsule.webp",
+            }}
+            project={trapTesters}
+            summary={`${copy.release} ${trapTestersContribution[content.language]}`}
+          />
+        </section>
+      ) : null}
     </>
   );
 }

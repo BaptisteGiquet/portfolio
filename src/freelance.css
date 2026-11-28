@@ -266,6 +266,12 @@
   padding: 24px 30px;
 }
 
+.freelance-unreal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
 .freelance-unreal-copy p.freelance-unreal-label {
   margin: 0 0 8px;
   color: var(--page-accent);

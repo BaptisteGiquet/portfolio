@@ -17,6 +17,7 @@ const homeCopy = {
     unreal: "Unreal Engine work",
     unrealLabel: "Online co-op · Gameplay Ability System · C++",
     unrealSummary: "A co-op hospital emergency room simulator.",
+    unrealPortfolio: "Unreal portfolio",
     contact: "Let’s work together",
     contactSummary: "I’m available for game development projects in Godot or Unreal Engine and also open to studio roles.",
   },
@@ -32,6 +33,7 @@ const homeCopy = {
     unreal: "Projet Unreal Engine",
     unrealLabel: "Coop en ligne · Gameplay Ability System · C++",
     unrealSummary: "Un simulateur d’urgences hospitalières en coop",
+    unrealPortfolio: "Portfolio Unreal",
     contact: "Travaillons ensemble",
     contactSummary: "Je suis disponible pour des missions de développement de jeux sur Godot ou Unreal Engine et je suis aussi ouvert aux postes en studio.",
   },
@@ -150,9 +152,14 @@ export function FreelanceHome({ content }: { content: PortfolioContent }) {
             <p className="freelance-unreal-label">{copy.unrealLabel}</p>
             <h3>{unreal.title}</h3>
             <p>{copy.unrealSummary}</p>
-            <a className="freelance-link" href={projectPath(unreal.slug, language)}>
-              {content.ui.viewProject} <span aria-hidden="true">→</span>
-            </a>
+            <div className="freelance-unreal-actions">
+              <a className="freelance-link" href={projectPath(unreal.slug, language)}>
+                {content.ui.viewProject} <span aria-hidden="true">→</span>
+              </a>
+              <a className="freelance-link" href={roleHomePath("unreal-engine-programmer", language)}>
+                {copy.unrealPortfolio} <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </article>
       </section>

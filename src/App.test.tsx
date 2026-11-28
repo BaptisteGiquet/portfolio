@@ -410,7 +410,7 @@ describe("App routing", () => {
     ).not.toBeInTheDocument();
     expect(
       within(homeLanguageToggle as HTMLElement).queryByText(
-        "Junior Unreal Engine Programmer",
+        "Unreal Engine Gameplay Programmer",
       ),
     ).not.toBeInTheDocument();
     expect(
@@ -430,7 +430,8 @@ describe("App routing", () => {
       "tel:0685804344",
     );
     expect(screen.queryByText(/Networked gameplay systems, GAS interactions/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /personal projects/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Unreal Engine Gameplay Programmer" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /featured unreal project/i })).toBeInTheDocument();
     expect(screen.queryByText(/These are the projects that best show my solo systems work in Unreal/i)).not.toBeInTheDocument();
     expect(screen.queryByText("Original systems work")).not.toBeInTheDocument();
     const hospitalCard = screen
@@ -438,13 +439,17 @@ describe("App routing", () => {
       .closest(".project-row") as HTMLElement;
 
     expect(hospitalCard).toBeInTheDocument();
-    expect(within(hospitalCard).getByText(/Online Co-op Emergency Room simulator/i)).toBeInTheDocument();
+    expect(within(hospitalCard).getByText(/the server validates interactions/i)).toBeInTheDocument();
+    expect(within(hospitalCard).getByLabelText(/hub to night shift run loop/i)).toHaveAttribute(
+      "poster",
+      "media/hospital-flow/portfolio-cover.webp",
+    );
     expect(within(hospitalCard).getByText("AI behavior")).toBeInTheDocument();
     expect(within(hospitalCard).queryByText("Blueprints")).not.toBeInTheDocument();
     expect(screen.queryByText(/learning project/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /a game about stacking sh\*t/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /the last mage/i })).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /completed courses projects/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /unreal engine coursework/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /multiplayer moba prototype/i })).toBeInTheDocument();
   });
 
@@ -456,7 +461,7 @@ describe("App routing", () => {
     expect(document.title).toBe("Baptiste Giquet - Junior QA Tester");
     expect(screen.getByRole("heading", { name: "Junior QA Tester" })).toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { name: "Junior Unreal Engine Programmer" }),
+      screen.queryByRole("heading", { name: "Unreal Engine Gameplay Programmer" }),
     ).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /personal projects/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /emergency room simulator/i })).toBeInTheDocument();
@@ -554,7 +559,7 @@ describe("App routing", () => {
     window.location.hash = "#/roles/unreal-engine-programmer";
     render(<App />);
 
-    expect(screen.getAllByRole("link", { name: /view project/i })).toHaveLength(9);
+    expect(screen.getAllByRole("link", { name: /view project/i })).toHaveLength(10);
     expect(screen.queryByRole("link", { name: /source/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /build/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /course/i })).not.toBeInTheDocument();
@@ -568,52 +573,46 @@ describe("App routing", () => {
       "download",
       "baptiste-giquet-cv-unreal-programmer.pdf",
     );
+    const released = within(screen.getByRole("region", { name: "Released game" }));
+    expect(released.getByRole("link", { name: "View project" })).toHaveAttribute(
+      "href",
+      "#/roles/unreal-engine-programmer/projects/trap-testers",
+    );
+    expect(released.getByRole("link", { name: "View on Steam" })).toHaveAttribute(
+      "href",
+      "https://store.steampowered.com/app/5131730/Trap_Testers/",
+    );
   });
 
   it("orders original and learning projects on the Unreal role homepage", () => {
     window.location.hash = "#/roles/unreal-engine-programmer";
     render(<App />);
 
-    const hospital = screen.getByRole("heading", {
-      name: /emergency room simulator/i,
-    });
-    const moba = screen.getByRole("heading", {
-      name: /multiplayer moba prototype/i,
-    });
-    const commonui = screen.getByRole("heading", {
-      name: /commonui frontend course/i,
-    });
-    const gasCrashCourse = screen.getByRole("heading", {
-      name: /gameplay ability system crash course/i,
-    });
-    const multiplayerCrashCourse = screen.getByRole("heading", {
-      name: /ue5 multiplayer crash course/i,
-    });
-    const unreal2d = screen.getByRole("heading", {
-      name: /unreal 2d prototypes/i,
-    });
-    const slashCpp = screen.getByRole("heading", {
-      name: /unreal c\+\+ course/i,
-    });
+    expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      expect.stringMatching(/emergency room simulator/i),
+      expect.stringMatching(/multiplayer moba prototype/i),
+      expect.stringMatching(/ue5 multiplayer crash course/i),
+      expect.stringMatching(/unreal 2d prototypes/i),
+      expect.stringMatching(/commonui frontend course/i),
+      expect.stringMatching(/gameplay ability system crash course/i),
+      expect.stringMatching(/unreal c\+\+ course/i),
+      expect.stringMatching(/learn c\+\+ for game development/i),
+      expect.stringMatching(/unreal blueprint course/i),
+      "Trap Testers",
+    ]);
+  });
 
-    expect(screen.queryByRole("heading", { name: /a game about stacking sh\*t/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: /the last mage/i })).not.toBeInTheDocument();
-    expect(Boolean(hospital.compareDocumentPosition(moba) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
-    expect(Boolean(moba.compareDocumentPosition(commonui) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
-    expect(Boolean(commonui.compareDocumentPosition(gasCrashCourse) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
-    expect(
-      Boolean(
-        gasCrashCourse.compareDocumentPosition(multiplayerCrashCourse) &
-          Node.DOCUMENT_POSITION_FOLLOWING,
-      ),
-    ).toBe(true);
-    expect(
-      Boolean(
-        multiplayerCrashCourse.compareDocumentPosition(unreal2d) &
-          Node.DOCUMENT_POSITION_FOLLOWING,
-      ),
-    ).toBe(true);
-    expect(Boolean(unreal2d.compareDocumentPosition(slashCpp) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+  it("connects the French general and Unreal portfolios", async () => {
+    window.location.hash = "#/?lang=fr";
+    render(<App />);
+
+    const unrealLink = screen.getByRole("link", { name: "Portfolio Unreal" });
+    expect(unrealLink).toHaveAttribute("href", "#/roles/unreal-engine-programmer?lang=fr");
+    window.location.hash = unrealLink.getAttribute("href")!;
+
+    expect(await screen.findByRole("heading", { name: "Programmeur gameplay Unreal Engine" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Portfolio général" })).toHaveAttribute("href", "#/?lang=fr");
+    expect(screen.getByRole("link", { name: "Voir sur Steam" })).toBeInTheDocument();
   });
 
   it("renders a project route and updates document title", () => {
